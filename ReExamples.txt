@@ -1,0 +1,115 @@
+ 
+import re 
+
+ 
+p = re.compile('[a-e]') 
+ 
+print(p.findall("hello hi")) 
+
+
+------------------------------
+import re 
+
+ 
+p = re.compile('\d') 
+print(p.findall("I went to him at 11 A.M. on 4th July 1886")) 
+
+ 
+p = re.compile('\d+') 
+print(p.findall("I went to him at 11 A.M. on 4th July 1886")) 
+
+---------------------------
+import re 
+ 
+p = re.compile('\w') 
+print(p.findall("He said * in some_lang.")) 
+
+ 
+p = re.compile('\w+') 
+print(p.findall("I went to him at 11 A.M., he said *** in some_language.")) 
+
+ 
+p = re.compile('\W') 
+print(p.findall("he said *** in some_language.")) 
+
+
+
+-------------------------------------------
+import re 
+
+  
+p = re.compile('ab*') 
+print(p.findall("ababbaabbb")) 
+
+
+---------------------------
+from re import split 
+
+ print(split('\W+', 'Words, words , Words')) 
+print(split('\W+', "Word's words Words")) 
+
+ print(split('\W+', 'On 12th Jan 2016, at 11:02 AM')) 
+
+ print(split('\d+', 'On 12th Jan 2016, at 11:02 AM')) 
+ 
+ 
+ -------------------------------------
+ import re 
+
+ print(re.split('\d+', 'On 12th Jan 2016, at 11:02 AM', 1)) 
+
+ print(re.split('[a-f]+', 'Aey, Boy oh boy, come here', flags = re.IGNORECASE)) 
+print(re.split('[a-f]+', 'Aey, Boy oh boy, come here')) 
+
+----------------
+import re 
+
+ print(re.sub('ub', '~*' , 'Subject has Uber booked already', flags = re.IGNORECASE)) 
+ print(re.sub('ub', '~*' , 'Subject has Uber booked already')) 
+
+ print(re.sub('ub', '~*' , 'Subject has Uber booked already', count=1, flags = re.IGNORECASE)) 
+
+ print(re.sub(r'\sAND\s', ' & ', 'Baked Beans And Spam', flags=re.IGNORECASE)) 
+ 
+ --------------
+ import re 
+print(re.subn('ub', '~*' , 'Subject has Uber booked already')) 
+t = re.subn('ub', '~*' , 'Subject has Uber booked already', flags = re.IGNORECASE) 
+print(t) 
+print(len(t)) 
+
+ print(t[0]) 
+
+----------------------
+import re 
+
+ print(re.escape("This is Awseome even 1 AM")) 
+print(re.escape("I Asked what is this [a-9], he said \t ^WoW")) 
+
+-------------------------
+ 
+import re 
+
+ 
+def getNumbers(str): 
+	array = re.findall(r'[0-9]+', str) 
+	return array 
+
+ 
+str = "adbv345hj43hvb42"
+array = getNumbers(str) 
+print(*array) 
+
+
+-----------------------
+ 
+def Rearrange(arr): 
+
+ 
+	return [x for x in arr if x < 0] + [x for x in arr if x >= 0] 
+
+ 
+if __name__ == "__main__": 
+	arr = [12, 11, -13, -5, 6, -7, 5, -3, -6] 
+	print Rearrange(arr) 
+

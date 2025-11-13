@@ -1,0 +1,124 @@
+import xlrd 
+
+loc ="a.xls" 
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+print(sheet.cell_value(0, 0)) 
+
+--------------------------
+
+import xlrd 
+
+ 
+loc ="a.xls" 
+
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+sheet.cell_value(0, 0) 
+
+print(sheet.nrows) 
+
+------------------------------------
+import xlrd 
+
+loc ="a.xls" 
+
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+sheet.cell_value(0, 0) 
+print(sheet.ncols) 
+-----------------------------------
+import xlrd 
+
+loc ="a.xls" 
+
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+sheet.cell_value(0, 0) 
+
+for i in range(sheet.ncols): 
+	print(sheet.cell_value(0, i)) 
+
+	
+----------------------------
+ 
+import xlrd 
+
+loc ="a.xls" 
+
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+sheet.cell_value(0, 0) 
+
+for i in range(sheet.nrows): 
+	print(sheet.cell_value(i, 0)) 
+	
+----------------------------
+
+
+import xlrd 
+
+loc = "a.xls" 
+
+wb = xlrd.open_workbook(loc) 
+sheet = wb.sheet_by_index(0) 
+
+sheet.cell_value(0, 0) 
+
+print(sheet.row_values(1)) 
+------------------------------
+
+import xlwt 
+from xlwt import Workbook 
+
+
+wb = Workbook() 
+
+
+sheet1 = wb.add_sheet('Sheet 1') 
+
+sheet1.write(1, 0, 'a') 
+sheet1.write(2, 0, 'b') 
+sheet1.write(3, 0, 'c') 
+sheet1.write(4, 0, 'd') 
+sheet1.write(5, 0, 'e') 
+sheet1.write(0, 1, 'f') 
+sheet1.write(0, 2, 'g') 
+sheet1.write(0, 3, 'h') 
+sheet1.write(0, 4, 'i') 
+sheet1.write(0, 5, 'j') 
+
+wb.save('alphabets.xls') 
+
+-------------------------
+
+ 
+import xlwt 
+
+workbook = xlwt.Workbook() 
+
+sheet = workbook.add_sheet("monica") 
+
+
+style = xlwt.easyxf('font: bold 1') 
+
+ 
+sheet.write(0, 0, 'data', style) 
+workbook.save("output.xls") 
+
+
+-------------------
+
+import xlwt 
+
+workbook = xlwt.Workbook() 
+
+sheet = workbook.add_sheet("FirstSheet") 
+
+style = xlwt.easyxf('font: bold 1, color red;') 
+
+sheet.write(0, 0, 'Monica', style) 
+
+workbook.save("result.xls") 
+	
+

@@ -1,0 +1,205 @@
+from gtts import gTTS 
+
+
+import os 
+mytext = 'hello welcome' 
+language = 'en' 
+myobj = gTTS(text=mytext, lang=language, slow=False)  
+myobj.save("welcome.mp3") 
+os.system("mpg321 welcome.mp3") 
+
+--------------------------------------
+from numpy import poly1d
+ 
+somePolynomial = poly1d([1,2,3])
+ 
+print(somePolynomial)
+ 
+print("\nSquaring the polynomial: \n")
+print(somePolynomial* somePolynomial)
+
+ 
+print("\nIntegrating the polynomial: \n")
+print(somePolynomial.integ(k=3))
+
+ 
+print("\nFinding derivative of the polynomial: \n")
+print(somePolynomial.deriv())
+
+ 
+print("\nSolving the polynomial for 2: \n")
+print(somePolynomial(2))
+
+-------------------------
+
+ 
+import numpy as np
+from scipy import linalg
+ 
+A= np.array([[1,2],[3,4]])
+
+ 
+B= np.array([[5],[6]])
+
+ 
+X= linalg.solve(A,B)
+
+ 
+print(X)
+
+ 
+print("\n Checking results, following vector should be all zeros")
+print(A.dot(X)-B)
+ 
+-----------------------
+
+ 
+from scipy import integrate
+
+ 
+result= integrate.quad(lambda x: x**2, 0,3)
+print(result)
+
+-----------------------------
+
+ 
+from scipy.fftpack import fft
+import numpy as np
+
+ 
+N = 600
+
+ 
+T = 1.0 / 800.0
+x = np.linspace(0.0, N*T, N)
+y = np.sin(50.0 * 2.0*np.pi*x) + 0.5*np.sin(80.0 * 2.0*np.pi*x)
+yf = fft(y)
+xf = np.linspace(0.0, 1.0/(2.0*T), N//2)
+
+ 
+import matplotlib.pyplot as plt
+plt.plot(xf, 2.0/N * np.abs(yf[0:N//2]))
+plt.grid()
+plt.show()
+
+---------------------------------
+
+ 
+from scipy import special
+import numpy as np
+def drumhead_height(n, k, distance, angle, t):
+    kth_zero = special.jn_zeros(n, k)[-1]
+    return np.cos(t) * np.cos(n*angle) * special.jn(n, distance*kth_zero)
+theta = np.r_[0:2*np.pi:50j]
+radius = np.r_[0:1:50j]
+x = np.array([r * np.cos(theta) for r in radius])
+y = np.array([r * np.sin(theta) for r in radius])
+z = np.array([drumhead_height(1, 1, r, theta, 0.5) for r in radius])
+
+ 
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+from matplotlib import cm
+fig = plt.figure()
+ax = Axes3D(fig)
+ax.plot_surface(x, y, z, rstride=1, cstride=1, cmap=cm.jet)
+ax.set_xlabel('X')
+ax.set_ylabel('Y')
+ax.set_zlabel('Z')
+plt.show()
+
+-------------------------------------------
+import numpy as np
+ from scipy import io as sio
+ array = np.ones((4, 4))
+ sio.savemat('example.mat', {'ar': array}) 
+ data = sio.loadmat(‘example.mat', struct_as_record=True)
+ data['array']
+ -------------------------------
+ from scipy.special import cbrt
+ 
+cb = cbrt([27, 64])
+ 
+print(cb)
+----------------------
+from scipy.special import perm
+ 
+per = perm(5, 2, exact = True)
+print(per)
+
+
+--------------------------------
+from scipy import linalg
+import numpy as np
+ 
+two_d_array = np.array([ [4,5], [3,2] ])
+ 
+linalg.det( two_d_array )
+
+--------------------------
+
+from scipy import linalg
+import numpy as np
+ 
+two_d_array = np.array([ [4,5], [3,2] ])
+ 
+linalg.inv( two_d_array )
+
+
+------------------------------
+from scipy import linalg
+import numpy as np
+ 
+arr = np.array([[5,4],[6,3]])
+ 
+eg_val, eg_vect = linalg.eig(arr)
+ 
+print(eg_val)
+ 
+print(eg_vect)
+
+----------------
+from scipy import fftpack
+
+A = fftpack.fft(a)
+frequency = fftpack.fftfreq(len(a)) * fre_samp
+figure, axis = plt.subplots()
+
+axis.stem(frequency, np.abs(A))
+axis.set_xlabel('Frequency in Hz')
+axis.set_ylabel('Frequency Spectrum Magnitude')
+axis.set_xlim(-fre_samp / 2, fre_samp/ 2)
+axis.set_ylim(-5, 110)
+plt.show()
+
+---------------------
+%matplotlib inline
+import matplotlib.pyplot as plt
+from scipy import optimize
+import numpy as np
+
+def function(a):
+       return   a*2 + 20 * np.sin(a)
+plt.plot(a, function(a))
+plt.show()
+#use BFGS algorithm for optimization
+optimize.fmin_bfgs(function, 0)
+
+------------------------
+from scipy import misc
+from matplotlib import pyplot as plt
+import numpy as np
+#get face image of panda from misc package
+panda = misc.face()
+#plot or show image of face
+plt.imshow( panda )
+plt.show()
+-------------------------
+from scipy import ndimage, misc
+from matplotlib import pyplot as plt
+panda = misc.face()
+#rotatation function of scipy for image – image rotated 135 degree
+panda_rotate = ndimage.rotate(panda, 135)
+plt.imshow(panda_rotate)
+plt.show()
+-----------------------------

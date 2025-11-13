@@ -1,0 +1,419 @@
+
+ 
+ 
+import tensorflow as tf 
+
+  
+a = tf.placeholder(tf.int32, shape=(3,1)) 
+b = tf.placeholder(tf.int32, shape=(1,3)) 
+c = tf.matmul(a,b) 
+
+  
+with tf.Session() as sess: 
+	print(sess.run(c, feed_dict={a:[[3],[2],[1]], b:[[1,2,3]]})) 
+
+-----------------------------
+ 
+import tensorflow as tf 
+
+ 
+node = tf.Variable(tf.zeros([2,2])) 
+
+ 
+with tf.Session() as sess: 
+
+ 
+	sess.run(tf.global_variables_initializer()) 
+
+	 
+	print("Tensor value before addition:\n",sess.run(node)) 
+
+	  
+	node = node.assign(node + tf.ones([2,2])) 
+
+	 
+	print("Tensor value after addition:\n", sess.run(node)) 
+
+ ------------------------------------------
+ 
+import tensorflow as tf 
+
+  
+node1 = tf.constant(3, dtype=tf.int32) 
+node2 = tf.constant(5, dtype=tf.int32) 
+node3 = tf.add(node1, node2) 
+
+ 
+sess = tf.Session() 
+ 
+print("Sum of node1 and node2 is:",sess.run(node3)) 
+
+ 
+sess.close() 
+
+--------------------------------
+pip install -U scikit-learn
+----------------
+from sklearn.datasets import load_iris 
+iris = load_iris() 
+
+
+X = iris.data 
+y = iris.target 
+
+
+feature_names = iris.feature_names 
+target_names = iris.target_names 
+
+
+print("Feature names:", feature_names) 
+print("Target names:", target_names) 
+
+print("\nType of X is:", type(X)) 
+
+
+print("\nFirst 5 rows of X:\n", X[:5])
+
+------------------------------
+
+import pandas as pd 
+
+
+data = pd.read_csv('weather.csv') 
+
+
+print("Shape:", data.shape) 
+
+
+print("\nFeatures:", data.columns) 
+
+X = data[data.columns[:-1]] 
+y = data[data.columns[-1]] 
+
+
+print("\nFeature matrix:\n", X.head()) 
+
+
+print("\nResponse vector:\n", y.head())
+
+------------------------------------------------
+
+from sklearn.datasets import load_iris 
+iris = load_iris() 
+
+X = iris.data 
+y = iris.target 
+
+
+from sklearn.model_selection import train_test_split 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=1) 
+
+
+print(X_train.shape) 
+print(X_test.shape) 
+
+
+print(y_train.shape) 
+print(y_test.shape)
+
+---------------------------------------------------
+
+from sklearn.datasets import load_iris 
+iris = load_iris() 
+
+
+X = iris.data 
+y = iris.target 
+
+from sklearn.model_selection import train_test_split 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=1) 
+
+
+from sklearn.neighbors import KNeighborsClassifier 
+knn = KNeighborsClassifier(n_neighbors=3) 
+knn.fit(X_train, y_train) 
+
+
+y_pred = knn.predict(X_test) 
+
+
+from sklearn import metrics 
+print("kNN model accuracy:", metrics.accuracy_score(y_test, y_pred)) 
+
+ 
+sample = [[3, 5, 4, 2], [2, 3, 5, 4]] 
+preds = knn.predict(sample) 
+pred_species = [iris.target_names[p] for p in preds] 
+print("Predictions:", pred_species) 
+
+
+from sklearn.externals import joblib 
+joblib.dump(knn, 'iris_knn.pkl')
+
+-----------------------------------------------------------------
+
+import numpy as np 
+
+ 
+from sklearn.datasets import load_iris 
+iris = load_iris() 
+
+X = iris.data 
+y = iris.target 
+
+ 
+X_train, X_test, y_train, y_test = \ 
+	train_test_split(X, y, test_size = 0.3, 
+						random_state = 2018) 
+
+ 
+from sklearn.neighbors import KNeighborsClassifier as KNN 
+knn = KNN(n_neighbors = 3) 
+
+ 
+knn.fit(X_train, y_train) 
+
+--------------------------------------
+import pickle 
+
+ 
+saved_model = pickle.dumps(knn) 
+
+ 
+knn_from_pickle = pickle.loads(saved_model) 
+
+  
+knn_from_pickle.predict(X_test) 
+
+-------------------------------------
+from scipy.stats import erlang 
+
+numargs = erlang.numargs 
+[a] = [0.6, ] * numargs 
+rv = erlang(a) 
+
+print ("RV : \n", rv) 
+
+--------------------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+  
+y1 = erlang.pdf(x, 2, 6) 
+y2 = erlang.pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+
+--------------------
+import numpy as np 
+import matplotlib.pyplot as plt 
+
+distribution = np.linspace(0, np.minimum(rv.dist.b, 5)) 
+print("Distribution : \n", distribution) 
+
+plot = plt.plot(distribution, rv.pdf(distribution)) 
+
+----------------------------------------
+import numpy as np 
+quantile = np.arange (0.01, 1, 0.1) 
+
+ 
+R = erlang.rvs(a, scale = 2, size = 10) 
+print ("Random Variates : \n", R) 
+
+  
+R = erlang.pdf(a, quantile, loc = 0, scale = 1) 
+print ("\nProbability Distribution : \n", R) 
+
+---------------------------
+from scipy.stats import erlang 
+
+numargs = erlang.numargs 
+[a] = [0.6, ] * numargs 
+rv = erlang(a) 
+
+print ("RV : \n", rv) 
+----------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+ 
+y1 = f .pdf(x, 2, 6) 
+y2 = f .pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+
+----------------------------
+
+from scipy.stats import halfnorm 
+
+numargs = halfnorm.numargs 
+[] = [0.7, ] * numargs 
+rv = halfnorm() 
+
+print ("RV : \n", rv) 
+
+
+----------------------------
+import numpy as np 
+quantile = np.arange (0.01, 1, 0.1) 
+
+ 
+R = halfnorm.rvs(scale = 2, size = 10) 
+print ("Random Variates : \n", R) 
+
+ 
+R = halfnorm.pdf(quantile, loc = 0, scale = 1) 
+print ("\nProbability Distribution : \n", R) 
+
+--------------------------------
+import numpy as np 
+import matplotlib.pyplot as plt 
+
+distribution = np.linspace(0, np.minimum(rv.dist.b, 3)) 
+print("Distribution : \n", distribution) 
+
+plot = plt.plot(distribution, rv.pdf(distribution)) 
+
+--------------------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+ 
+y1 = halfnorm.pdf(x, 1, 3) 
+y2 = halfnorm.pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+---------------------------------
+from scipy.stats import halflogistic 
+
+numargs = halflogistic .numargs 
+[] = [0.7, ] * numargs 
+rv = halflogistic () 
+
+print ("RV : \n", rv) 
+
+----------------------------
+import numpy as np 
+quantile = np.arange (0.01, 1, 0.1) 
+
+ 
+R = halflogistic .rvs(scale = 2, size = 10) 
+print ("Random Variates : \n", R) 
+
+ 
+R = halflogistic .pdf(quantile, loc = 0, scale = 1) 
+print ("\nProbability Distribution : \n", R) 
+
+----------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+ 
+y1 = exponweib .pdf(x, 2, 6) 
+y2 = exponweib .pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+----------------------------
+  
+
+from scipy import stats 
+import numpy as np 
+
+arr1 = [[1, 3, 27], 
+		[5, 3, 18], 
+		[17, 16, 333], 
+		[3, 6, 82]] 
+
+
+ 
+print("\nTrimmed Mean is with default axis = 0 : \n", 
+	stats.tmean(arr1, axis = 1)) 
+
+-----------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+ 
+y1 = fatiguelife.pdf(x, 1, 3) 
+y2 = fatiguelife.pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+------------------------------
+ 
+
+from scipy.stats import skew 
+import numpy as np 
+import pylab as p 
+
+x1 = np.linspace( -5, 5, 1000 ) 
+y1 = 1./(np.sqrt(2.*np.pi)) * np.exp( -.5*(x1)**2 ) 
+
+p.plot(x1, y1, '*') 
+
+print( '\nSkewness for data : ', skew(y1)) 
+
+--------------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+  
+y1 = gausshyper .pdf(x, a, z, 1, 3) 
+y2 = gausshyper .pdf(x, a, z, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+--------------------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 5, 100) 
+
+ 
+y1 = expon.pdf(x, 2, 6) 
+y2 = expon.pdf(x, 1, 4) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+-------------------------
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 1.0, 100) 
+
+ 
+y1 = cauchy.pdf(x, 2.75, 2.75) 
+y2 = cauchy.pdf(x, 3.25, 3.25) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+
+-----------------------
+import numpy as np 
+import matplotlib.pyplot as plt 
+
+distribution = np.linspace(0, np.minimum(rv.dist.b, 5)) 
+print("Distribution : \n", distribution) 
+
+plot = plt.plot(distribution, rv.pdf(distribution)) 
+
+-------------------------
+from scipy.stats import arcsine 
+import matplotlib.pyplot as plt 
+import numpy as np 
+
+x = np.linspace(0, 1.0, 100) 
+
+ 
+y1 = betaprime.pdf(x, 2.75, 2.75) 
+y2 = betaprime.pdf(x, 3.25, 3.25) 
+plt.plot(x, y1, "*", x, y2, "r--") 
+

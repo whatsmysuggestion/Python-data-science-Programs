@@ -1,0 +1,515 @@
+
+
+import numpy as kkar 
+
+print("A\n", kkar.arange(4).reshape(2, 2), "\n") 
+
+print("A\n", kkar.arange(4, 10), "\n") 
+
+print("A\n", kkar.arange(4, 20, 3), "\n") 
+
+----------------------------------------------
+ 
+
+import numpy as kkar 
+
+array = kkar.arange(12).reshape(3, 4) 
+print("Original array : \n", array) 
+
+ 
+a = kkar.place(array, array > 5, [15, 25, 35]) 
+print("\nPutting up elements to array: \n", array) 
+
+
+array1 = kkar.arange(6).reshape(2, 3) 
+print("\n\nOriginal array1 : \n", array) 
+
+ 
+a = kkar.place(array1, array1>2, [44, 55]) 
+print("\nPutting new elements to array1 : \n", array1) 
+
+-----------------------------------
+# Python Program illustrating 
+# numpy.take method 
+
+import numpy as kkar 
+
+#array = kkar.arange(10).reshape(2, 5) 
+array = [[5, 6, 2, 7, 1], 
+		[4, 9, 2, 9, 3]] 
+print("Original array : \n", array) 
+
+# indices = [0, 4] 
+print("\nTaking Indices\n", kkar.take(array, [0, 4])) 
+
+# indices = [0, 4] with axis = 1 
+print("\nTaking Indices\n", kkar.take(array, [0, 4], axis = 1)) 
+
+-------------------------------
+# Python Program illustrating 
+# numpy.compress method 
+
+import numpy as kkar 
+
+array = kkar.arange(10).reshape(5, 2) 
+print("Original array : \n", array) 
+
+a = kkar.mod(array, 4) !=0
+# This will show element status of satisfying condition 
+print("\nArray Condition a : \n", a) 
+
+# This will return elements that satisy conditon "a" condition 
+print("\nElements that satisfy conditon a : \n", kkar.extract(a, array)) 
+
+
+
+b = array - 4 == 1
+# This will show element status of satisfying condition 
+print("\nArray Condition b : \n", b) 
+
+# This will return elements that satisy conditon "b" condition 
+print("\nElements that satisfy conditon b : \n", kkar.extract(b, array)) 
+
+-------------------------------
+# Python program explaining 
+# trunc() function 
+
+import numpy as np 
+
+in_array = [.5, 1.5, 2.5, 3.5, 4.5, 10.1] 
+print ("Input array : \n", in_array) 
+
+truncoff_values = np.trunc(in_array) 
+print ("\nRounded values : \n", truncoff_values) 
+
+
+in_array = [.53, 1.54, .71] 
+print ("\nInput array : \n", in_array) 
+
+truncoff_values = np.trunc(in_array) 
+print ("\nRounded values : \n", truncoff_values) 
+
+in_array = [.5538, 1.33354, .71445] 
+print ("\nInput array : \n", in_array) 
+
+truncoff_values = np.trunc(in_array) 
+print ("\nRounded values : \n", truncoff_values) 
+
+----------------------
+# Python program explaining 
+# trunc() function 
+
+import numpy as np 
+
+in_array = [1.67, 4.5, 7, 9, 12] 
+print ("Input array : \n", in_array) 
+
+truncoff_values = np.trunc(in_array) 
+print ("\nRounded values : \n", truncoff_values) 
+
+
+in_array = [133.000, 344.54, 437.56, 44.9, 1.2] 
+print ("\nInput array : \n", in_array) 
+
+truncoff_values = np.trunc(in_array) 
+print ("\nRounded values upto 2: \n", truncoff_values) 
+
+-----------------------
+# Python Program explaining 
+# numpy.put() 
+
+import numpy as kkar 
+
+a = kkar.arange(5) 
+kkar.put(a, [0, 2], [-44, -55]) 
+print("After put : \n", a) 
+
+-------------------------
+# Python Program explaining 
+# numpy.put() 
+
+import numpy as kkar 
+
+a = kkar.arange(5) 
+kkar.put(a, 22, -5, mode='clip') 
+print("After put : \n", a) 
+
+-----------------------------
+# Python Program illustrating 
+# numpy.compress method 
+
+import numpy as kkar 
+
+array = kkar.arange(10).reshape(5, 2) 
+print("Original array : \n", array) 
+
+a = kkar.compress([0, 1], array, axis=0) 
+print("\nSliced array : \n", a) 
+
+a = kkar.compress([False, True], array, axis=0) 
+print("\nSliced array : \n", a) 
+
+--------------------------
+# Python program explaining 
+# divide() function 
+import numpy as np 
+
+# input_array 
+arr1 = [2, 27, 2, 21, 23] 
+arr2 = [2, 3, 4, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr2		 : ", arr2) 
+
+# output_array 
+out = np.divide(arr1, arr2) 
+print ("\nOutput array : \n", out) 
+
+-------------------------------------
+# Python program explaining 
+# divide() function 
+import numpy as np 
+
+# input_array 
+arr1 = [2, 27, 2, 21, 23] 
+arr2 = [2, 3, 0, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr2		 : ", arr2) 
+
+# output_array 
+out = np.divide(arr1, arr2) 
+print ("\nOutput array : ", out) 
+
+------------------------------
+# Python Program illustrating 
+# numpy.compress method 
+
+import numpy as kkar 
+
+array = kkar.arange(10).reshape(5, 2) 
+print("Original array : \n", array) 
+
+a = kkar.compress([0, 1], array, axis=0) 
+print("\nSliced array : \n", a) 
+
+a = kkar.compress([False, True], array, axis=0) 
+print("\nSliced array : \n", a) 
+
+----------------------------
+# Python program explaining 
+# divide() function 
+import numpy as np 
+
+# input_array 
+arr1 = [2, 27, 2, 21, 23] 
+arr2 = [2, 3, 4, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr2		 : ", arr2) 
+
+# output_array 
+out = np.divide(arr1, arr2) 
+print ("\nOutput array : \n", out) 
+
+------------------------------
+# Python Program illustrating 
+# use of *args 
+
+args = [3, 8] 
+a = list(range(*args)) 
+print("use of args : \n ", a) 
+
+-------------------------------------
+# Python Program illustrating 
+# use of **kwargs 
+
+def test_args_kwargs(in1, in2, in3): 
+	print ("in1:", in1) 
+	print ("in2:", in2) 
+	print ("in3:", in3) 
+	
+	
+kwargs = {"in3": 1, "in2": "No.","in1":"kkars"} 
+test_args_kwargs(**kwargs) 
+
+--------------------------------------
+# Python Program illustrating 
+# numpy.rot90() method 
+
+import numpy as kkar 
+
+array = kkar.arange(12).reshape(3, 4) 
+print("Original array : \n", array) 
+
+# Rotating array 4 times : Returns same original array 
+print("\nArray being rotated 4 times : \n", kkar.rot90(array, 4)) 
+
+# Rotating once 
+print("\nRotated array : \n", kkar.rot90(array)) 
+
+# Rotating twice 
+print("\nRotated array : \n", kkar.rot90(array, 2)) 
+
+-----------------------------
+# Python program explaining 
+# floor_divide() function 
+import numpy as np 
+
+# input_array 
+arr1 = [2, 2, 2, 2, 2] 
+arr2 = [2, 3, 4, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr1		 : ", arr2) 
+
+# output_array 
+out = np.floor_divide(arr1, arr2) 
+print ("\nOutput array : ", out) 
+
+---------------------------------
+# Python program explaining 
+# floor_divide() function 
+import numpy as np 
+
+# input_array 
+arr1 = [2, 6, 21, 21, 12] 
+arr2 = [2, 3, 4, -3, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr2		 : ", arr2) 
+
+# output_array 
+out = np.floor_divide(arr1, arr2) 
+print ("\nOutput array : ", out) 
+
+-------------------------------
+# Python Program illustarting 
+# apply_over_axis() in NumPy 
+
+import numpy as kkar 
+
+# Using a 3D array 
+kkar_array = kkar.arange(16).reshape(2, 2, 4) 
+print("kkar array :\n", kkar_array) 
+
+# Applying pre-defined sum function over the axis of 3D array 
+print("\nfunc sum : \n ", kkar.apply_over_axes(kkar.sum, kkar_array, [1, 1, 0])) 
+
+# Applying pre-defined min function over the axis of 3D array 
+print("\nfunc min : \n ", kkar.apply_over_axes(kkar.min, kkar_array, [1, 1, 0])) 
+
+---------------------------
+# Python Program illustarting 
+# apply_over_axis() in NumPy 
+
+import numpy as kkar 
+
+# Using a 2D array 
+kkar_array = kkar.arange(16).reshape(4, 4) 
+print("kkar array :\n", kkar_array) 
+
+""" 
+	->[[ 0 1 2 3] min : 0	 max : 3 sum = 0 + 1 + 2 + 3 
+	-> [ 4 5 6 7] min : 4	 max : 7 sum = 4 + 5 + 6 + 7 
+	-> [ 8 9 10 11] min : 8	 max : 11 sum = 8 + 9 + 10 + 11 
+	-> [12 13 14 15]] min : 12 max : 15 sum = 12 + 13 + 14 + 15 
+
+"""
+
+# Applying pre-defined min function over the axis of 2D array 
+print("\nApplying func max : \n ", kkar.apply_over_axes(kkar.max, kkar_array, [1, -1])) 
+
+# Applying pre-defined min function over the axis of 2D array 
+print("\nApplying func min : \n ", kkar.apply_over_axes(kkar.min, kkar_array, [1, -1])) 
+
+# Applying pre-defined sum function over the axis of 2D array 
+print("\nApplying func sum : \n ", kkar.apply_over_axes(kkar.sum, kkar_array, [1, -1])) 
+
+------------------------------------
+# Python Program illustarting 
+# equivalent to apply_over_axis() 
+
+import numpy as kkar 
+
+# Using a 3D array 
+kkar_array = kkar.arange(16).reshape(2, 2, 4) 
+print("kkar array :\n", kkar_array) 
+
+# returning sum of all elements as per the axis 
+print("func : \n", kkar.sum(kkar_array, axis=(1, 0, 2), keepdims = True)) 
+
+---------------------
+# Python Program illustrating 
+# numpy.tile() 
+
+import numpy as kkar 
+
+#Working on 1D 
+arr = kkar.arange(5) 
+print("arr : \n", arr) 
+
+repetitions = 2
+print("Repeating arr 2 times : \n", kkar.tile(arr, repetitions)) 
+
+repetitions = 3
+print("\nRepeating arr 3 times : \n", kkar.tile(arr, repetitions)) 
+# [0 1 2 ..., 2 3 4] means [0 1 2 3 4 0 1 2 3 4 0 1 2 3 4] 
+# since it was long output, so it uses [ ... ] 
+
+----------------------------
+# Python Program illustrating 
+# numpy.tile() 
+
+import numpy as kkar 
+
+arr = kkar.arange(3) 
+print("arr : \n", arr) 
+
+a = 2
+b = 2
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+a = 3
+b = 2
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+a = 2
+b = 3
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+-------------------------------
+ 
+ 
+
+import numpy as kkar 
+
+arr = kkar.arange(4).reshape(2, 2) 
+print("arr : \n", arr) 
+
+a = 2
+b = 1
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+a = 3
+b = 2
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+a = 2
+b = 3
+repetitions = (a, b) 
+print("\nRepeating arr : \n", kkar.tile(arr, repetitions)) 
+print("arr Shape : \n", kkar.tile(arr, repetitions).shape) 
+
+-------------------------------------
+ 
+import numpy as np 
+
+ 
+arr1 = [6, 7, 2, 9, 1] 
+arr2 = [2, 3, 4, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr1		 : ", arr2) 
+
+ 
+out = np.true_divide(arr1, arr2) 
+print ("\nOutput array : \n", out) 
+
+------------------------------
+ 
+import numpy as np 
+
+ 
+arr1 = np.arange(5) 
+arr2 = [2, 3, 4, 5, 6] 
+print ("arr1		 : ", arr1) 
+print ("arr1		 : ", arr2) 
+
+ 
+out = np.floor_divide(arr1, arr2) 
+out_arr = np.true_divide(arr1, arr2) 
+print ("\nOutput array with floor divide : \n", out) 
+print ("\nOutput array with true divide : \n", out_arr) 
+
+
+print ("\nOutput array with floor divide(//) : \n", arr1//arr2) 
+print ("\nOutput array with true divide(/) : \n", arr1/arr2) 
+
+----------------------------------
+ 
+
+import numpy as kkar 
+
+ 
+array = kkar.arange(8) 
+print("INPUT ARRAY : \n", array) 
+
+
+ 
+print("\nIndices of min element : ", kkar.argmin(array, axis=0)) 
+
+--------------------------------------------------
+ 
+
+import numpy as kkar 
+
+ 
+array = kkar.arange(10).reshape(2, 5) 
+print("array : \n", array) 
+
+array[0][0] = 10
+array[1][1] = 1
+array[0][1] = 1
+print("\narray : \n", array) 
+	
+ 
+print("\narray : ", kkar.argmin(array)) 
+
+ 
+print("\nmin ELEMENT INDICES : ", kkar.argmin(array, axis = 0)) 
+
+------------------------------
+ 
+
+import numpy as kkar 
+
+array = kkar.arange(8) 
+print("Original array : \n", array) 
+
+ 
+array = kkar.arange(8).reshape(2, 4) 
+print("\narray reshaped with 2 rows and 4 columns : \n", array) 
+
+ 
+array = kkar.arange(8).reshape(4 ,2) 
+print("\narray reshaped with 2 rows and 4 columns : \n", array) 
+
+ 
+array = kkar.arange(8).reshape(2, 2, 2) 
+print("\nOriginal array reshaped to 3D : \n", array) 
+
+-------------------------------
+ 
+
+import numpy as kkar 
+ 
+array = kkar.random.rand(5) 
+print("1D Array filled with random values : \n", array); 
+
+------------------------------
+ 
+
+import numpy as kkar 
+
+ 
+array = kkar.random.rand(3, 4) 
+print("\n\n2D Array filled with random values : \n", array); 
+
+-----------------------------
+
+

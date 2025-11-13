@@ -1,0 +1,239 @@
+from PIL import Image 
+
+def main(): 
+	try: 
+	
+		img = Image.open("picture.jpg") 
+		
+ 
+		img = img.rotate(180) 
+		
+	
+		img.save("rotated_picture.jpg") 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main()
+-------------------------------
+from PIL import Image 
+
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		width, height = img.size 
+		
+		area = (0, 0, width/2, height/2) 
+		img = img.crop(area) 
+		
+	 
+		img.save("cropped_picture.jpg") 
+		
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+
+------------------------------------------
+from PIL import Image 
+
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		width, height = img.size 
+
+		img = img.resize((width/2, height/2)) 
+		
+	 
+		img.save("resized_picture.jpg") 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+----------------------------------
+from PIL import Image 
+
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		
+	 
+		img2 = Image.open("picture2.jpg") 
+		img.paste(img2, (50, 50)) 
+		
+	 
+		img.save("pasted_picture.jpg") 
+		
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+
+-----------------------------------------
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		
+ 
+		print img.histogram() 
+		
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+ 
+----------------------------------
+	from PIL import Image 
+
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		
+		 
+		transposed_img = img.transpose(Image.FLIP_LEFT_RIGHT) 
+		
+		 
+		transposed_img.save("transposed.jpg") 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+
+------------------------
+from PIL import Image 
+
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		
+ 
+		print img.split() 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main() 
+	
+-------------------------------
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		print img.mode 
+		
+	 
+		print img.tobitmap() 
+		
+		print type(img.tobitmap()) 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main()
+	
+--------------------------------------
+def main(): 
+	try: 
+	 
+		img = Image.open("picture.jpg") 
+		
+		 
+		img.thumbnail((200, 200)) 
+		
+		img.save("thumb.jpg") 
+	except IOError: 
+		pass
+
+if __name__ == "__main__": 
+	main()
+	
+--------------------
+import cv2 
+
+ 
+img = cv2.imread('g4g.png') 
+cv2.imshow('image', img) 
+cv2.waitKey(0)		 
+
+ 
+cv2.destroyAllWindows() 
+
+---------------------
+import matplotlib.image as mpimg 
+import matplotlib.pyplot as plt 
+
+ 
+img = mpimg.imread('g4g.png') 
+
+ 
+plt.imshow(img) 
+
+------------------------------------
+from PIL import Image 
+
+  
+img = Image.open('g4g.png') 
+
+ 
+img.show() 
+
+  
+print(img.format) 
+
+ 
+print(img.mode) 
+
+	
+----------------------
+ 
+import cv2 
+import os 
+
+ 
+cam = cv2.VideoCapture("C:\\Users\\Admin\\PycharmProjects\\project_1\\openCV.mp4") 
+
+try: 
+	
+	 
+	if not os.path.exists('data'): 
+		os.makedirs('data') 
+
+ 
+except OSError: 
+	print ('Error: Creating directory of data') 
+
+ 
+currentframe = 0
+
+while(True): 
+	
+  
+	ret,frame = cam.read() 
+
+	if ret: 
+	 
+		name = './data/frame' + str(currentframe) + '.jpg'
+		print ('Creating...' + name) 
+
+ 
+		cv2.imwrite(name, frame) 
+
+	 
+		currentframe += 1
+	else: 
+		break
+
+ 
+cam.release() 
+cv2.destroyAllWindows() 

@@ -1,0 +1,473 @@
+python -mpip install -U matplotlib
+-----------------------------
+ 
+from matplotlib import pyplot as plt 
+
+ 
+x = [5, 2, 9, 4, 7] 
+
+ 
+y = [10, 5, 8, 4, 2] 
+
+ 
+plt.plot(x,y) 
+
+ 
+plt.show() 
+
+-----------------------
+ 
+from matplotlib import pyplot as plt 
+
+ 
+x = [5, 2, 9, 4, 7] 
+
+ 
+y = [10, 5, 8, 4, 2] 
+
+ 
+plt.bar(x,y) 
+
+ 
+plt.show() 
+---------------------------------------
+ 
+from matplotlib import pyplot as plt 
+
+ 
+y = [10, 5, 8, 4, 2] 
+
+ 
+plt.hist(y) 
+
+  
+plt.show() 
+----------------------------------
+ 
+from matplotlib import pyplot as plt 
+
+ 
+x = [5, 2, 9, 4, 7] 
+
+ 
+y = [10, 5, 8, 4, 2] 
+
+ 
+plt.scatter(x, y) 
+
+ 
+plt.show() 
+
+----------------------------------------
+ 
+import matplotlib.pyplot as plt 
+
+ 
+x = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] 
+y = [1, 4, 3, 2, 7, 6, 9, 8, 10, 5] 
+
+plt.plot(x, y) 
+plt.xlabel('x') 
+plt.ylabel('y') 
+
+plt.show() 
+
+--------------------------------------------
+ 
+import random 
+import matplotlib.pyplot as plt 
+
+fig = plt.figure() 
+
+ 
+def get_graphs(): 
+	xs =[] 
+	ys =[] 
+	for i in range(10): 
+		xs.append(i) 
+		ys.append(random.randrange(10)) 
+	return xs, ys 
+
+ 
+ax1 = fig.add_subplot(221) 
+ax2 = fig.add_subplot(222) 
+ax3 = fig.add_subplot(223) 
+ax4 = fig.add_subplot(224) 
+
+  
+x, y = get_graphs() 
+ax1.plot(x, y) 
+ax1.tick_params(axis ='both', which ='both', length = 0) 
+
+ 
+x, y = get_graphs() 
+ax2.plot(x, y) 
+ax2.axes.get_xaxis().set_visible(False) 
+ax2.axes.get_yaxis().set_visible(False) 
+
+ 
+x, y = get_graphs() 
+ax3.plot(x, y) 
+ax3.yaxis.set_major_formatter(plt.NullFormatter()) 
+ax3.xaxis.set_major_formatter(plt.NullFormatter()) 
+
+ 
+x, y = get_graphs() 
+ax4.plot(x, y) 
+ax4.tick_params(axis ='x', rotation = 45) 
+ax4.tick_params(axis ='y', rotation =-45) 
+	
+plt.show() 
+-----------------------------------
+ 
+import matplotlib.pyplot as plt 
+import numpy as np 
+ 
+x = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50] 
+y = [1, 4, 3, 2, 7, 6, 9, 8, 10, 5] 
+
+plt.plot(x, y, 'b') 
+plt.xlabel('x') 
+plt.ylabel('y') 
+
+ 
+plt.xticks(np.arange(0, 51, 5)) 
+plt.yticks(np.arange(0, 11, 1)) 
+plt.show() 
+
+----------------------------------
+ 
+import matplotlib.pyplot as plt 
+import matplotlib.image as img 
+
+ 
+im = img.imread('imR.png') 
+
+ 
+plt.imshow(im) 
+
+------------------------
+ 
+import matplotlib.pyplot as plt 
+import matplotlib.image as img 
+
+ 
+im = img.imread('imR.png') 
+
+ 
+lum = im[:, :, 0] 
+
+ 
+plt.imshow(lum) 
+-------------------------------
+ 
+import matplotlib.pyplot as plt 
+import matplotlib.image as img 
+
+ 
+im = img.imread('imR.png') 
+lum = im[:, :, 0] 
+
+ 
+plt.imshow(lum, cmap ='hot') 
+plt.colorbar() 
+--------------------------
+ 
+from PIL import Image 
+import matplotlib.pyplot as plt 
+
+ 
+img = Image.open('imR.png') 
+
+ 
+img.thumbnail((50, 50), Image.ANTIALIAS) 
+imgplot = plt.imshow(img) 
+
+-------------------------
+ 
+import matplotlib.pyplot as plt 
+
+ 
+from PIL import Image 
+
+ 
+img = Image.open('imR.png') 
+
+img.thumbnail((30, 30), Image.ANTIALIAS) 
+
+ 
+imgplot = plt.imshow(img, interpolation ='bicubic') 
+
+----------------------------------
+ 
+import matplotlib.pyplot as plt 
+
+ 
+from PIL import Image 
+
+ 
+img = Image.open('imR.png') 
+
+img.thumbnail((30, 30), Image.ANTIALIAS) 
+
+ 
+imgplot = plt.imshow(img, interpolation ='bicubic') 
+
+--------------------------
+ 
+from PIL import Image 
+import matplotlib.pyplot as plt 
+
+ 
+img = Image.open('imR.png') 
+
+img.thumbnail((30, 30), Image.ANTIALIAS) 
+ 
+imgplot = plt.imshow(img, interpolation ='sinc') 
+
+------------------------------
+ 
+import matplotlib.pyplot as plt 
+
+ 
+fig, gnt = plt.subplots() 
+
+ 
+gnt.set_ylim(0, 50) 
+
+ 
+gnt.set_xlim(0, 160) 
+
+ 
+gnt.set_xlabel('seconds since start') 
+gnt.set_ylabel('Processor') 
+
+ 
+gnt.set_yticks([15, 25, 35]) 
+ 
+gnt.set_yticklabels(['1', '2', '3']) 
+
+ 
+gnt.grid(True) 
+
+ 
+gnt.broken_barh([(40, 50)], (30, 9), facecolors =('tab:orange')) 
+
+ 
+gnt.broken_barh([(110, 10), (150, 10)], (10, 9), 
+						facecolors ='tab:blue') 
+
+gnt.broken_barh([(10, 50), (100, 20), (130, 10)], (20, 9), 
+								facecolors =('tab:red')) 
+
+plt.savefig("gantt1.png") 
+
+------------------------------------
+  
+import matplotlib.pyplot as plt 
+
+ 
+x =[0, 1, 2, 3, 4, 5, 6] 
+
+ 
+y =[0, 1, 3, 6, 9, 12, 17] 
+
+ 
+fig, axes = plt.subplots(1, 2) 
+
+ 
+axes[0].plot(x, y, 'g--o') 
+
+ 
+axes[1].plot(y, x, 'm--o') 
+
+ 
+fig.tight_layout() 
+
+----------------------------------
+ 
+import matplotlib.pyplot as plt 
+
+ 
+x =[0, 1, 2, 3, 4, 5, 6] 
+
+ 
+y =[0, 1, 3, 6, 9, 12, 17] 
+
+ 
+fig, axes = plt.subplots(2, 2) 
+
+ 
+axes[0, 0].plot(x, y, 'g--o') 
+
+  
+axes[0, 1].plot(y, x, 'm--o') 
+
+  
+axes[1, 0].plot(x, y, 'b--o') 
+
+ 
+axes[1, 1].plot(y, x, 'r--o') 
+
+ 
+fig.tight_layout() 
+
+-----------------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+ts = pd.Series(np.random.randn(1000), index = pd.date_range( 
+								'1/1/2000', periods = 1000)) 
+ts = ts.cumsum() 
+ts.plot() 
+
+plt.show() 
+----------------------------
+  
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+ts = pd.Series(np.random.randn(1000), index = pd.date_range( 
+								'1/1/2000', periods = 1000)) 
+
+df = pd.DataFrame(np.random.randn(1000, 4), 
+index = ts.index, columns = list('ABCD')) 
+
+df = df.cumsum() 
+plt.figure() 
+df.plot() 
+plt.show() 
+
+--------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+ts = pd.Series(np.random.randn(1000), index = pd.date_range( 
+								'1/1/2000', periods = 1000)) 
+
+df = pd.DataFrame(np.random.randn(1000, 4), index = ts.index, 
+									columns = list('ABCD')) 
+
+df3 = pd.DataFrame(np.random.randn(1000, 2), 
+			columns =['B', 'C']).cumsum() 
+
+df3['A'] = pd.Series(list(range(len(df)))) 
+df3.plot(x ='A', y ='B') 
+plt.show() 
+
+---------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+ts = pd.Series(np.random.randn(1000), index = pd.date_range( 
+								'1/1/2000', periods = 1000)) 
+
+df = pd.DataFrame(np.random.randn(1000, 4), index = ts.index, 
+									columns = list('ABCD')) 
+
+df3 = pd.DataFrame(np.random.randn(1000, 2), 
+			columns =['B', 'C']).cumsum() 
+
+df3['A'] = pd.Series(list(range(len(df)))) 
+df3.iloc[5].plot.bar() 
+plt.axhline(0, color ='k') 
+
+plt.show() 
+
+---------------------------
+
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df4 = pd.DataFrame({'a': np.random.randn(1000) + 1, 
+					'b': np.random.randn(1000), 
+					'c': np.random.randn(1000) - 1}, 
+						columns =['a', 'b', 'c']) 
+plt.figure() 
+
+df4.plot.hist(alpha = 0.5) 
+plt.show() 
+
+---------------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame(np.random.rand(10, 5), 
+	columns =['A', 'B', 'C', 'D', 'E']) 
+
+df.plot.box() 
+plt.show() 
+
+-------------------------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame(np.random.rand(10, 5), 
+	columns =['A', 'B', 'C', 'D', 'E']) 
+
+ser = pd.Series(np.random.randn(1000)) 
+ser.plot.kde() 
+
+plt.show() 
+
+-----------------------------------
+  
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame(np.random.rand(10, 5), 
+	columns =['A', 'B', 'C', 'D', 'E']) 
+
+df.plot.area() 
+plt.show() 
+
+-------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame(np.random.rand(500, 4), 
+		columns =['a', 'b', 'c', 'd']) 
+
+df.plot.scatter(x ='a', y ='b') 
+plt.show() 
+
+-------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+df = pd.DataFrame(np.random.randn(1000, 2), columns =['a', 'b']) 
+
+df['a'] = df['a'] + np.arange(1000) 
+df.plot.hexbin(x ='a', y ='b', gridsize = 25) 
+plt.show() 
+
+---------------------------------
+ 
+import matplotlib.pyplot as plt 
+import pandas as pd 
+import numpy as np 
+
+series = pd.Series(3 * np.random.rand(4), 
+index =['a', 'b', 'c', 'd'], name ='series') 
+
+series.plot.pie(figsize =(4, 4)) 
+plt.show() 
+
+--------------------
