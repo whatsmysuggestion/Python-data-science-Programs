@@ -12,7 +12,7 @@ df3 = pd.DataFrame(np.random.randn(1000, 2),
 			columns =['B', 'C']).cumsum() 
 
 df3['A'] = pd.Series(list(range(len(df)))) 
-df3.iloc[5].plot.bar() 
+df3.iloc[100].plot.bar()
 plt.axhline(0, color ='k') 
 
 plt.show() 

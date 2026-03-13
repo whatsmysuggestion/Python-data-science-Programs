@@ -28,8 +28,8 @@ chart3 = workbook.add_chart({'type': 'pie'})
 
 chart3.add_series({ 
 	'name':	 'Pie sales data', 
-	'categories': ['Sheet1', 1, 2, 0, 1], 
-	'values':	 ['Sheet1', 0, 1, 3, 1], 
+	'categories': ['Sheet1', 1, 2, 0, 1],
+	'values':	 ['Sheet1', 0, 1, 3, 1],
 }) 
 
  
@@ -37,7 +37,7 @@ chart3.add_series({
 chart3.set_title({'name': 'Pie Chart with segment rotation'}) 
 
  
-chart3.set_rotation(90) 
+chart3.set_rotation(90)
  
 worksheet.insert_chart('C2', chart3, {'x_offset': 25, 'y_offset': 10}) 
 

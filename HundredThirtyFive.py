@@ -8,4 +8,4 @@ def getNumbers(str):
  
 str = "adbv345hj43hvb42"
 array = getNumbers(str) 
-print(*array) 
+print(*array)

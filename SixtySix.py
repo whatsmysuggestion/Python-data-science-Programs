@@ -7,7 +7,7 @@ truncoff_values = np.trunc(in_array)
 print ("\nRounded values : \n", truncoff_values) 
 
 
-in_array = [133.000, 344.6456, 437.56, 44.9, 1.2] 
+in_array = [133.000, 344.6456, 437.56, 44.694, 1.2]
 print ("\nInput array : \n", in_array) 
 
 truncoff_values = np.trunc(in_array) 

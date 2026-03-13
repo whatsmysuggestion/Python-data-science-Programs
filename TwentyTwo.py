@@ -20,8 +20,8 @@ chart1 = workbook.add_chart({'type': 'pie'})
 
 chart1.add_series({ 
 	'name':	 'Pie sales data', 
-	'categories': ['Sheet1', 1, 0, 3, 0], 
-	'values':	 ['Sheet1', 1, 1, 3, 1], 
+	'categories': ['Sheet1', 1, 0, 3, 0],
+	'values':	 ['Sheet1', 1, 1, 3, 1],
 }) 
 
 
